@@ -233,6 +233,11 @@ describe("satisfies", () => {
     ["1.5.0", "<1.0.0 || >=2.0.0", false],
     ["2.0.0", "<1.0.0 || >=2.0.0", true],
     ["1.2.3", "  1.2.3   ||   2.3.4  ", true],
+
+    // A branch that is not a range matches nothing; the others still do.
+    ["3.4.0", ">=3.0.0 || >=4.0.0 || insiders", true],
+    ["2.9.0", ">=3.0.0 || >=4.0.0 || insiders", false],
+    ["1.5.0", "insiders || ^1.0.0", true],
   ];
   it.each(cases)("%j satisfies %j -> %s", (version, range, expected) => {
     expect(satisfies(version, range)).toBe(expected);
@@ -307,6 +312,8 @@ describe("validRange", () => {
     ">= 1.2.3",
     "1.2.3-beta.1",
     "^0.0.x",
+    ">=3.0.0 || >=4.0.0 || insiders",
+    "insiders || ^1.0.0",
   ];
   it.each(valid)("accepts %j", (range) => {
     expect(validRange(range)).toBe(true);
@@ -331,6 +338,7 @@ describe("validRange", () => {
     "*.*.3",
     "1.2.3-beta_1",
     "<>1.2.3",
+    "insiders || latest",
   ];
   it.each(invalid)("rejects %j", (range) => {
     expect(validRange(range)).toBe(false);

@@ -235,13 +235,11 @@ export function parseRange(range: string, incPr: boolean): Comparator[][] | unde
   if (ranges.has(key)) return ranges.get(key);
   let sets: Comparator[][] | undefined = [];
   for (const branch of range.split("||")) {
+    // As npm does, a branch that is not a range is dropped: `>=3 || insiders` is `>=3`.
     const set = parseSet(branch, incPr);
-    if (!set) {
-      sets = undefined;
-      break;
-    }
-    sets.push(set);
+    if (set) sets.push(set);
   }
+  if (!sets[0]) sets = undefined;
   ranges.set(key, sets);
   return sets;
 }
