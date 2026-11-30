@@ -117,6 +117,12 @@ describe("parseSpec", () => {
   it("rejects a url-unsafe tag", () => {
     expect(() => parseSpec("foo@a/../../etc")).toThrow(/Invalid tag/);
   });
+
+  it("reads a range with a tag among its branches as a range", () => {
+    const spec = parseDep("tailwindcss", ">=3.0.0 || >=4.0.0 || insiders");
+    expect(spec.type).toBe("range");
+    expect(spec.fetchSpec).toBe(">=3.0.0 || >=4.0.0 || insiders");
+  });
 });
 
 describe("escapeName", () => {
