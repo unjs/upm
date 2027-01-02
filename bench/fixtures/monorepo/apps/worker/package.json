@@ -6,11 +6,11 @@
     "@acme/cache": "*",
     "@acme/db": "*",
     "@acme/logger": "*",
-    "bullmq": "6.7.2",
-    "ioredis": "6.0.0"
+    "bullmq": "6.9.10",
+    "ioredis": "6.2.0"
   },
   "devDependencies": {
     "@acme/tsconfig": "*",
-    "tsx": "4.23.15"
+    "tsx": "4.23.18"
   }
 }

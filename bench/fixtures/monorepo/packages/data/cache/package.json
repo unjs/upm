@@ -3,8 +3,8 @@
   "version": "0.0.0",
   "private": true,
   "dependencies": {
-    "ioredis": "6.0.0",
-    "lru-cache": "11.5.3"
+    "ioredis": "6.2.0",
+    "lru-cache": "11.6.8"
   },
   "devDependencies": {
     "@acme/tsconfig": "*"

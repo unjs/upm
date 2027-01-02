@@ -4,6 +4,6 @@
   "private": true,
   "description": "Benchmark fixture: nitro v3 as the single entry package.",
   "dependencies": {
-    "nitro": "3.0.260903-beta"
+    "nitro": "3.0.26123000"
   }
 }
